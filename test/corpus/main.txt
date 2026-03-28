@@ -1,0 +1,146 @@
+==================
+Static Program
+==================
+
+type static
+
+render {
+  color rgb(150, 200, 255)
+}
+
+---
+
+(source_file
+  (type_declaration)
+  (section
+    (block
+      (statement
+        (color_statement
+          (expression
+            (call_expression
+              (identifier)
+              (expression
+                (number))
+              (expression
+                (number))
+              (expression
+                (number)))))))))
+
+==================
+Animation Program
+==================
+
+type animation
+global var phase = 0
+key var glow = 0
+
+update {
+  phase = phase + dt * speed
+}
+
+render {
+  if pressed {
+    glow = 100
+  } else {
+    glow = clamp(glow - dt * 0.3, 0, 100)
+  }
+
+  color if pressed {
+    rgb(255, 255, 255)
+  } else {
+    hsv(phase + x * 2, 100, glow)
+  }
+}
+
+---
+
+(source_file
+  (type_declaration)
+  (var_declaration
+    (identifier)
+    (expression
+      (number)))
+  (var_declaration
+    (identifier)
+    (expression
+      (number)))
+  (section
+    (block
+      (statement
+        (assignment_statement
+          (identifier)
+          (expression
+            (binary_expression
+              (expression
+                (identifier))
+              (expression
+                (binary_expression
+                  (expression
+                    (identifier))
+                  (expression
+                    (identifier))))))))))
+  (section
+    (block
+      (statement
+        (if_statement
+          (expression
+            (identifier))
+          (block
+            (statement
+              (assignment_statement
+                (identifier)
+                (expression
+                  (number)))))
+          (block
+            (statement
+              (assignment_statement
+                (identifier)
+                (expression
+                  (call_expression
+                    (identifier)
+                    (expression
+                      (binary_expression
+                        (expression
+                          (identifier))
+                        (expression
+                          (binary_expression
+                            (expression
+                              (identifier))
+                            (expression
+                              (number))))))
+                    (expression
+                      (number))
+                    (expression
+                      (number)))))))))
+      (statement
+        (color_statement
+          (expression
+            (if_expression
+              (expression
+                (identifier))
+              (expression
+                (call_expression
+                  (identifier)
+                  (expression
+                    (number))
+                  (expression
+                    (number))
+                  (expression
+                    (number))))
+              (expression
+                (call_expression
+                  (identifier)
+                  (expression
+                    (binary_expression
+                      (expression
+                        (identifier))
+                      (expression
+                        (binary_expression
+                          (expression
+                            (identifier))
+                          (expression
+                            (number))))))
+                  (expression
+                    (number))
+                  (expression
+                    (identifier)))))))))))

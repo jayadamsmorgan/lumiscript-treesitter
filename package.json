@@ -1,0 +1,11 @@
+{
+  "name": "tree-sitter-lumiscript",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the lumiscript language",
+  "main": "grammar.js",
+  "keywords": [
+    "tree-sitter",
+    "lumiscript"
+  ],
+  "license": "MIT"
+}
