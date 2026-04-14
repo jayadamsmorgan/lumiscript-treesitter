@@ -26,6 +26,11 @@ module.exports = grammar({
       field("storage", choice("global", "key")),
       "var",
       field("name", $.identifier),
+      optional(seq(
+        "[",
+        field("size", $.number),
+        "]",
+      )),
       "=",
       field("value", $.expression),
     ),
@@ -46,6 +51,7 @@ module.exports = grammar({
       $.assignment_statement,
       $.color_statement,
       $.if_statement,
+      $.for_statement,
     ),
 
     let_statement: ($) => seq(
@@ -56,7 +62,7 @@ module.exports = grammar({
     ),
 
     assignment_statement: ($) => seq(
-      field("name", $.identifier),
+      field("target", choice($.identifier, $.index_expression)),
       "=",
       field("value", $.expression),
     ),
@@ -76,11 +82,22 @@ module.exports = grammar({
       )),
     ),
 
+    for_statement: ($) => seq(
+      "for",
+      field("name", $.identifier),
+      "in",
+      field("start", $.expression),
+      "..",
+      field("end", $.expression),
+      field("body", $.block),
+    ),
+
     expression: ($) => choice(
       $.if_expression,
       $.binary_expression,
       $.unary_expression,
       $.call_expression,
+      $.index_expression,
       $.identifier,
       $.number,
       $.parenthesized_expression,
@@ -108,6 +125,13 @@ module.exports = grammar({
         repeat(seq(",", $.expression)),
       )),
       ")",
+    )),
+
+    index_expression: ($) => prec(9, seq(
+      field("array", $.identifier),
+      "[",
+      field("index", $.expression),
+      "]",
     )),
 
     unary_expression: ($) => prec.left(8, seq(
@@ -140,7 +164,7 @@ module.exports = grammar({
     ),
 
     identifier: () => /[A-Za-z_][A-Za-z0-9_]*/,
-    number: () => /(?:\d+\.\d*|\d+|\.\d+)/,
+    number: () => /(?:\d+\.\d+|\d+|\.\d+)/,
     comment: () => token(seq("#", /.*/)),
   },
 });

@@ -5,7 +5,7 @@ Static Program
 type static
 
 render {
-  color rgb(150, 200, 255)
+  color rgb(255, 255, 255)
 }
 
 ---
@@ -13,12 +13,12 @@ render {
 (source_file
   (type_declaration)
   (section
-    (block
+    body: (block
       (statement
         (color_statement
-          (expression
+          value: (expression
             (call_expression
-              (identifier)
+              function: (identifier)
               (expression
                 (number))
               (expression
@@ -27,29 +27,27 @@ render {
                 (number)))))))))
 
 ==================
-Animation Program
+Arrays And Loops
 ==================
 
 type animation
-global var phase = 0
-key var glow = 0
+global var slot[3] = 0
+key var was_pressed = 0
 
 update {
-  phase = phase + dt * speed
+  for i in 0..3 {
+    slot[i] = dt + i * 20
+  }
 }
 
 render {
-  if pressed {
-    glow = 100
+  if pressed && !was_pressed {
+    was_pressed = 1
   } else {
-    glow = clamp(glow - dt * 0.3, 0, 100)
+    was_pressed = 0
   }
 
-  color if pressed {
-    rgb(255, 255, 255)
-  } else {
-    hsv(phase + x * 2, 100, glow)
-  }
+  color rgb(slot[0], slot[1], slot[2])
 }
 
 ---
@@ -57,90 +55,81 @@ render {
 (source_file
   (type_declaration)
   (var_declaration
-    (identifier)
-    (expression
+    name: (identifier)
+    size: (number)
+    value: (expression
       (number)))
   (var_declaration
-    (identifier)
-    (expression
+    name: (identifier)
+    value: (expression
       (number)))
   (section
-    (block
+    body: (block
       (statement
-        (assignment_statement
-          (identifier)
-          (expression
-            (binary_expression
-              (expression
-                (identifier))
-              (expression
-                (binary_expression
-                  (expression
-                    (identifier))
-                  (expression
-                    (identifier))))))))))
+        (for_statement
+          name: (identifier)
+          start: (expression
+            (number))
+          end: (expression
+            (number))
+          body: (block
+            (statement
+              (assignment_statement
+                target: (index_expression
+                  array: (identifier)
+                  index: (expression
+                    (identifier)))
+                value: (expression
+                  (binary_expression
+                    left: (expression
+                      (identifier))
+                    right: (expression
+                      (binary_expression
+                        left: (expression
+                          (identifier))
+                        right: (expression
+                          (number)))))))))))))
   (section
-    (block
+    body: (block
       (statement
         (if_statement
-          (expression
-            (identifier))
-          (block
+          condition: (expression
+            (binary_expression
+              left: (expression
+                (identifier))
+              right: (expression
+                (unary_expression
+                  operand: (expression
+                    (identifier))))))
+          consequence: (block
             (statement
               (assignment_statement
-                (identifier)
-                (expression
+                target: (identifier)
+                value: (expression
                   (number)))))
-          (block
+          alternative: (block
             (statement
               (assignment_statement
-                (identifier)
-                (expression
-                  (call_expression
-                    (identifier)
-                    (expression
-                      (binary_expression
-                        (expression
-                          (identifier))
-                        (expression
-                          (binary_expression
-                            (expression
-                              (identifier))
-                            (expression
-                              (number))))))
-                    (expression
-                      (number))
-                    (expression
-                      (number)))))))))
+                target: (identifier)
+                value: (expression
+                  (number)))))))
       (statement
         (color_statement
-          (expression
-            (if_expression
+          value: (expression
+            (call_expression
+              function: (identifier)
               (expression
-                (identifier))
-              (expression
-                (call_expression
-                  (identifier)
-                  (expression
-                    (number))
-                  (expression
-                    (number))
-                  (expression
+                (index_expression
+                  array: (identifier)
+                  index: (expression
                     (number))))
               (expression
-                (call_expression
-                  (identifier)
-                  (expression
-                    (binary_expression
-                      (expression
-                        (identifier))
-                      (expression
-                        (binary_expression
-                          (expression
-                            (identifier))
-                          (expression
-                            (number))))))
-                  (expression
-                    (number))
-                  (expression
-                    (identifier)))))))))))
+                (index_expression
+                  array: (identifier)
+                  index: (expression
+                    (number))))
+              (expression
+                (index_expression
+                  array: (identifier)
+                  index: (expression
+                    (number)))))))))))
