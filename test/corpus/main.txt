@@ -133,3 +133,286 @@ render {
                   array: (identifier)
                   index: (expression
                     (number)))))))))))
+
+==================
+Current Syntax
+==================
+
+# exercise the current Lumiscript syntax surface
+type animation
+global var ripple_x[4] = 0
+global var phase = 0
+key var was_pressed = 0
+
+init {
+  for i in 0..4 {
+    ripple_x[i] = (i + 1) * 7
+  }
+}
+
+update {
+  phase = (phase + delta_ms * speed * 0.12) % 360
+
+  if rand() < 0.25 {
+    phase = floor(phase) + ceil(rand() * 2) + round(0.4)
+  }
+}
+
+render {
+  let d = dist(x, y, 50, 50)
+  let wave = sin(d * 0.1 + phase) + cos(press * 0.01)
+  let glow = if pressed && !was_pressed {
+    sqrt(max(press, pressed_percentage))
+  } else {
+    lerp(min(wave, 1), pow(wave, 2), 0.5)
+  }
+
+  was_pressed = pressed
+  color hsv((phase + x * 1.5 + y * 0.7) % 360, clamp(glow, 0, 100), abs(wave) * 100)
+}
+
+---
+
+(source_file
+  (comment)
+  (type_declaration)
+  (var_declaration
+    name: (identifier)
+    size: (number)
+    value: (expression
+      (number)))
+  (var_declaration
+    name: (identifier)
+    value: (expression
+      (number)))
+  (var_declaration
+    name: (identifier)
+    value: (expression
+      (number)))
+  (section
+    body: (block
+      (statement
+        (for_statement
+          name: (identifier)
+          start: (expression
+            (number))
+          end: (expression
+            (number))
+          body: (block
+            (statement
+              (assignment_statement
+                target: (index_expression
+                  array: (identifier)
+                  index: (expression
+                    (identifier)))
+                value: (expression
+                  (binary_expression
+                    left: (expression
+                      (parenthesized_expression
+                        (expression
+                          (binary_expression
+                            left: (expression
+                              (identifier))
+                            right: (expression
+                              (number))))))
+                    right: (expression
+                      (number)))))))))))
+  (section
+    body: (block
+      (statement
+        (assignment_statement
+          target: (identifier)
+          value: (expression
+            (binary_expression
+              left: (expression
+                (parenthesized_expression
+                  (expression
+                    (binary_expression
+                      left: (expression
+                        (identifier))
+                      right: (expression
+                        (binary_expression
+                          left: (expression
+                            (binary_expression
+                              left: (expression
+                                (identifier))
+                              right: (expression
+                                (identifier))))
+                          right: (expression
+                            (number))))))))
+              right: (expression
+                (number))))))
+      (statement
+        (if_statement
+          condition: (expression
+            (binary_expression
+              left: (expression
+                (call_expression
+                  function: (identifier)))
+              right: (expression
+                (number))))
+          consequence: (block
+            (statement
+              (assignment_statement
+                target: (identifier)
+                value: (expression
+                  (binary_expression
+                    left: (expression
+                      (binary_expression
+                        left: (expression
+                          (call_expression
+                            function: (identifier)
+                            (expression
+                              (identifier))))
+                        right: (expression
+                          (call_expression
+                            function: (identifier)
+                            (expression
+                              (binary_expression
+                                left: (expression
+                                  (call_expression
+                                    function: (identifier)))
+                                right: (expression
+                                  (number))))))))
+                    right: (expression
+                      (call_expression
+                        function: (identifier)
+                        (expression
+                          (number)))))))))))))
+  (section
+    body: (block
+      (statement
+        (let_statement
+          name: (identifier)
+          value: (expression
+            (call_expression
+              function: (identifier)
+              (expression
+                (identifier))
+              (expression
+                (identifier))
+              (expression
+                (number))
+              (expression
+                (number))))))
+      (statement
+        (let_statement
+          name: (identifier)
+          value: (expression
+            (binary_expression
+              left: (expression
+                (call_expression
+                  function: (identifier)
+                  (expression
+                    (binary_expression
+                      left: (expression
+                        (binary_expression
+                          left: (expression
+                            (identifier))
+                          right: (expression
+                            (number))))
+                      right: (expression
+                        (identifier))))))
+              right: (expression
+                (call_expression
+                  function: (identifier)
+                  (expression
+                    (binary_expression
+                      left: (expression
+                        (identifier))
+                      right: (expression
+                        (number))))))))))
+      (statement
+        (let_statement
+          name: (identifier)
+          value: (expression
+            (if_expression
+              condition: (expression
+                (binary_expression
+                  left: (expression
+                    (identifier))
+                  right: (expression
+                    (unary_expression
+                      operand: (expression
+                        (identifier))))))
+              consequence: (expression
+                (call_expression
+                  function: (identifier)
+                  (expression
+                    (call_expression
+                      function: (identifier)
+                      (expression
+                        (identifier))
+                      (expression
+                        (identifier))))))
+              alternative: (expression
+                (call_expression
+                  function: (identifier)
+                  (expression
+                    (call_expression
+                      function: (identifier)
+                      (expression
+                        (identifier))
+                      (expression
+                        (number))))
+                  (expression
+                    (call_expression
+                      function: (identifier)
+                      (expression
+                        (identifier))
+                      (expression
+                        (number))))
+                  (expression
+                    (number))))))))
+      (statement
+        (assignment_statement
+          target: (identifier)
+          value: (expression
+            (identifier))))
+      (statement
+        (color_statement
+          value: (expression
+            (call_expression
+              function: (identifier)
+              (expression
+                (binary_expression
+                  left: (expression
+                    (parenthesized_expression
+                      (expression
+                        (binary_expression
+                          left: (expression
+                            (binary_expression
+                              left: (expression
+                                (identifier))
+                              right: (expression
+                                (binary_expression
+                                  left: (expression
+                                    (identifier))
+                                  right: (expression
+                                    (number))))))
+                          right: (expression
+                            (binary_expression
+                              left: (expression
+                                (identifier))
+                              right: (expression
+                                (number))))))))
+                  right: (expression
+                    (number))))
+              (expression
+                (call_expression
+                  function: (identifier)
+                  (expression
+                    (identifier))
+                  (expression
+                    (number))
+                  (expression
+                    (number))))
+              (expression
+                (binary_expression
+                  left: (expression
+                    (call_expression
+                      function: (identifier)
+                      (expression
+                        (identifier))))
+                  right: (expression
+                    (number)))))))))))
